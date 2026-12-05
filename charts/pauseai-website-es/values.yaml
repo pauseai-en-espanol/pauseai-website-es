@@ -1,7 +1,7 @@
 replicaCount: 1
 image:
   repository: harbor.danilupion.com/pauseai-es/pauseai-website-es
-  tag: 1.1.7.6a3fdb9f
+  tag: 1.1.7.03ae485a
   pullPolicy: IfNotPresent
 imagePullSecrets: []
 nameOverride: ''
