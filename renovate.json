@@ -18,10 +18,6 @@
 			"rangeStrategy": "replace"
 		},
 		{
-			"matchManagers": ["nvm"],
-			"enabled": false
-		},
-		{
 			"matchManagers": ["npm"],
 			"dependencyDashboardApproval": true
 		},
