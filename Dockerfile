@@ -47,6 +47,10 @@ RUN pnpm install --prod --frozen-lockfile --ignore-scripts
 
 FROM node:26.15.1-alpine@sha256:5f34ae846dc28d3666d2929d94301a3cf79ca946c36f467525ee869dfb171e33 AS runner
 
+# The site runs on node alone: without npm, its own dependencies (and their
+# vulnerabilities) aren't in the image.
+RUN rm -rf /usr/local/lib/node_modules/npm /usr/local/bin/npm /usr/local/bin/npx
+
 WORKDIR /app
 
 ENV NODE_ENV=production
