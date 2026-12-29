@@ -14,3 +14,7 @@ minimumReleaseAge: 4320
 # Force it onto the workspace's Svelte 5.
 overrides:
   svelte-toc>svelte: '5'
+  # postcss-html (stylelint's) asks for htmlparser2 9, whose domutils 3 has several denials of service on deeply nested
+  # documents (GHSA-42h4-gpjh-8xhf, GHSA-67qx-9g9r-35qr and four more), fixed in 4.1.0. postcss-html only uses
+  # htmlparser2's Parser and Tokenizer, which don't call it. Drop this once postcss-html takes htmlparser2 11.
+  htmlparser2>domutils: '4.1.2'
